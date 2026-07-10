@@ -448,6 +448,29 @@
     background:rgba(11,11,18,0.28);
     padding:0.3rem 0.55rem;
   }
+  .solution-features{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, max-content));
+    gap:0.55rem 1rem;
+    margin:0 0 1.3rem;
+    padding:0;
+    list-style:none;
+  }
+  .solution-features li{
+    position:relative;
+    padding-left:1.6rem;
+    color:var(--ink-dim);
+    font-size:0.88rem;
+    line-height:1.8;
+  }
+  .solution-features li::before{
+    content:"•";
+    position:absolute;
+    left:0;
+    top:0;
+    color:var(--signal);
+    font-family:var(--mono);
+  }
   .solution-actions{
     display:flex;
     flex-wrap:wrap;
@@ -504,11 +527,13 @@
     .solution-actions,
     .solution-actions .btn-signal,
     .solution-actions .btn-ghost,
+    .solution-features,
     .work-cta-actions,
     .work-cta-actions .btn-signal,
     .work-cta-actions .btn-ghost{
       width:100%;
     }
+    .solution-features{ grid-template-columns:1fr; }
     .solution-actions .btn-signal,
     .solution-actions .btn-ghost,
     .work-cta-actions .btn-signal,
@@ -527,10 +552,10 @@
   </div>
 
   <div class="solution-stats reveal" aria-label="Portfolio solution statistics">
-    <div class="solution-stat"><strong>{{ featured_solutions|length|default:"6" }}</strong><span>Representative Portfolio Solutions</span></div>
-    <div class="solution-stat"><strong>100%</strong><span>AI-Focused Concepts</span></div>
-    <div class="solution-stat"><strong>6</strong><span>Business Domains Covered</span></div>
-    <div class="solution-stat"><strong>15+</strong><span>Core Technologies</span></div>
+    <div class="solution-stat"><strong>1</strong><span>Featured Project</span></div>
+    <div class="solution-stat"><strong>Finance</strong><span>Compliance Platform</span></div>
+    <div class="solution-stat"><strong>AI</strong><span>Document Intelligence</span></div>
+    <div class="solution-stat"><strong>10+</strong><span>Core Technologies</span></div>
   </div>
 
   <div class="solutions-grid">
@@ -559,84 +584,27 @@
     <article class="solution-card reveal">
       <div class="solution-mockup" data-code="01" aria-hidden="true"></div>
       <div class="solution-body">
-        <span class="solution-category">Trust &amp; Verification</span>
-        <h3 class="solution-title">TrustFlow AI</h3>
-        <div class="solution-label">Business Problem</div>
-        <p class="solution-text">Businesses struggle to verify identities and reduce fraud during customer onboarding.</p>
-        <div class="solution-label">Solution Summary</div>
-        <p class="solution-text">An AI-assisted verification platform concept that demonstrates document validation workflows, risk scoring, and secure backend architecture.</p>
-        <div class="solution-tags" aria-label="TrustFlow AI technologies"><span>Python</span><span>Django</span><span>REST API</span><span>PostgreSQL</span><span>AI</span></div>
-        <div class="solution-actions"><a href="#" class="btn-signal">View Case Study</a><a href="#" class="btn-ghost">GitHub</a></div>
-      </div>
-    </article>
-
-    <article class="solution-card reveal">
-      <div class="solution-mockup" data-code="02" aria-hidden="true"></div>
-      <div class="solution-body">
-        <span class="solution-category">Customer Support Automation</span>
-        <h3 class="solution-title">SupportMind AI</h3>
-        <div class="solution-label">Business Problem</div>
-        <p class="solution-text">Support teams spend hours answering repetitive customer questions.</p>
-        <div class="solution-label">Solution Summary</div>
-        <p class="solution-text">An AI-powered support workflow demonstrating intelligent routing, automated responses, escalation, and CRM integration.</p>
-        <div class="solution-tags" aria-label="SupportMind AI technologies"><span>Python</span><span>OpenAI</span><span>Redis</span><span>Django</span></div>
-        <div class="solution-actions"><a href="#" class="btn-signal">View Case Study</a><a href="#" class="btn-ghost">GitHub</a></div>
-      </div>
-    </article>
-
-    <article class="solution-card reveal">
-      <div class="solution-mockup" data-code="03" aria-hidden="true"></div>
-      <div class="solution-body">
-        <span class="solution-category">Finance Automation</span>
-        <h3 class="solution-title">FinPilot AI</h3>
-        <div class="solution-label">Business Problem</div>
-        <p class="solution-text">Finance teams manually process invoices and receipts.</p>
-        <div class="solution-label">Solution Summary</div>
-        <p class="solution-text">A demonstration platform for extracting financial data, organizing records, and generating insights from uploaded documents.</p>
-        <div class="solution-tags" aria-label="FinPilot AI technologies"><span>OCR</span><span>Python</span><span>Django</span><span>PostgreSQL</span><span>AI</span></div>
-        <div class="solution-actions"><a href="#" class="btn-signal">View Case Study</a><a href="#" class="btn-ghost">GitHub</a></div>
-      </div>
-    </article>
-
-    <article class="solution-card reveal">
-      <div class="solution-mockup" data-code="04" aria-hidden="true"></div>
-      <div class="solution-body">
-        <span class="solution-category">Real Estate Intelligence</span>
-        <h3 class="solution-title">PropertyIQ</h3>
-        <div class="solution-label">Business Problem</div>
-        <p class="solution-text">Property professionals need faster ways to organize listings and support buyers.</p>
-        <div class="solution-label">Solution Summary</div>
-        <p class="solution-text">A portfolio project showing intelligent property search, dashboard reporting, and AI-assisted recommendations.</p>
-        <div class="solution-tags" aria-label="PropertyIQ technologies"><span>Django</span><span>React</span><span>Maps</span><span>REST API</span></div>
-        <div class="solution-actions"><a href="#" class="btn-signal">View Case Study</a><a href="#" class="btn-ghost">GitHub</a></div>
-      </div>
-    </article>
-
-    <article class="solution-card reveal">
-      <div class="solution-mockup" data-code="05" aria-hidden="true"></div>
-      <div class="solution-body">
-        <span class="solution-category">Recruitment Automation</span>
-        <h3 class="solution-title">TalentFlow AI</h3>
-        <div class="solution-label">Business Problem</div>
-        <p class="solution-text">HR teams manually review hundreds of resumes.</p>
-        <div class="solution-label">Solution Summary</div>
-        <p class="solution-text">An AI-assisted recruitment workflow that demonstrates resume analysis, candidate ranking, and interview preparation.</p>
-        <div class="solution-tags" aria-label="TalentFlow AI technologies"><span>Python</span><span>OpenAI</span><span>Django</span><span>PostgreSQL</span></div>
-        <div class="solution-actions"><a href="#" class="btn-signal">View Case Study</a><a href="#" class="btn-ghost">GitHub</a></div>
-      </div>
-    </article>
-
-    <article class="solution-card reveal">
-      <div class="solution-mockup" data-code="06" aria-hidden="true"></div>
-      <div class="solution-body">
-        <span class="solution-category">Business Operations</span>
-        <h3 class="solution-title">WorkflowOS</h3>
-        <div class="solution-label">Business Problem</div>
-        <p class="solution-text">Companies use disconnected tools that slow productivity.</p>
-        <div class="solution-label">Solution Summary</div>
-        <p class="solution-text">A business automation dashboard concept connecting workflows, internal tasks, notifications, and reporting.</p>
-        <div class="solution-tags" aria-label="WorkflowOS technologies"><span>Python</span><span>Django</span><span>React</span><span>Redis</span><span>AI</span></div>
-        <div class="solution-actions"><a href="#" class="btn-signal">View Case Study</a><a href="#" class="btn-ghost">GitHub</a></div>
+        <span class="solution-category">Featured Project</span>
+        <h3 class="solution-title">Ledger AI</h3>
+        <div class="solution-label">Enterprise Finance &amp; Compliance Platform</div>
+        <p class="solution-text">Ledger AI is a modern enterprise finance platform built with Django that automates invoice processing, expense management, compliance workflows, analytics, and AI-powered document intelligence.</p>
+        <div class="solution-label">Key Features</div>
+        <ul class="solution-features">
+          <li>AI Invoice Processing</li>
+          <li>Expense Tracking</li>
+          <li>Approval Workflow</li>
+          <li>Risk Detection</li>
+          <li>Analytics Dashboard</li>
+          <li>Notifications</li>
+          <li>Multi-company Architecture</li>
+          <li>Role-Based Access</li>
+        </ul>
+        <div class="solution-label">Technologies</div>
+        <div class="solution-tags" aria-label="Ledger AI technologies"><span>Python</span><span>Django</span><span>DRF</span><span>PostgreSQL</span><span>JavaScript</span><span>Three.js</span><span>GSAP</span><span>Redis</span><span>Celery</span><span>Docker</span></div>
+        <div class="solution-actions">
+          <a href="#" class="btn-signal">Live Demo</a>
+          <a href="#" class="btn-ghost">GitHub</a>
+        </div>
       </div>
     </article>
     {% endfor %}
