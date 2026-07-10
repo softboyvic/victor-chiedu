@@ -75,6 +75,8 @@ works even with an empty database. If you'd rather manage them from
 - Swap SQLite for Postgres in `config/settings.py`.
 - Run `python manage.py collectstatic` and serve `staticfiles/` via your
   web server or a CDN.
+- Create a local `.env` from `.env.example` and keep credentials out of Git.
+- The app provides `robots.txt` and `sitemap.xml` at the root URL.
 
 ## Customizing content
 

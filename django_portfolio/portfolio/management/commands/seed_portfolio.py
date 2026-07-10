@@ -35,10 +35,11 @@ class Command(BaseCommand):
                 ),
                 "location": "Nigeria",
                 "availability": "Available Worldwide",
-                "email": "hello@example.com",
-                "github_url": "#",
-                "linkedin_url": "#",
-                "x_url": "#",
+                "email": "kikomuvictor32@gmail.com",
+                "phone": "+2349031529271",
+                "github_url": "https://github.com/softboyvic",
+                "linkedin_url": "https://www.linkedin.com/in/kikomu-victor-953aa7254",
+                "x_url": "https://victor-chiedu.onrender.com",
                 "is_active": True,
             },
         )
@@ -157,8 +158,8 @@ class Command(BaseCommand):
                     "solution": solution,
                     "order": order,
                     "is_active": True,
-                    "case_study_url": "#",
-                    "github_url": "#",
+                    "case_study_url": None,
+                    "github_url": None,
                 },
             )
             item.technologies.set([technologies[name] for name in techs if name in technologies])

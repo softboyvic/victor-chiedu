@@ -31,14 +31,56 @@
   });
 })();
 
-/* ============ Contact form (front-end demo submit) ============ */
+/* ============ Contact form (front-end now posts to Django view) ============ */
 (function(){
   const form = document.getElementById('contact-form');
   const status = document.getElementById('form-status');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    // In the Django version this posts to /contact/ with a real view + CSRF token.
-    status.textContent = 'Message captured — wire this form to your Django /contact/ view to send it.';
-    setTimeout(()=>{ status.textContent=''; }, 5000);
+  if (!form) return;
+  form.addEventListener('submit', function(){
+    status.textContent = 'Submitting your message...';
   });
+})();
+
+/* ============ Navigation toggle ============ */
+(function(){
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  if (!navToggle || !navLinks) return;
+
+  const closeNav = () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  };
+
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeNav);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+      closeNav();
+      navToggle.focus();
+    }
+  });
+})();
+
+/* ============ Page loader ============ */
+(function(){
+  const loadingScreen = document.getElementById('loading-screen');
+  if (!loadingScreen) return;
+
+  const hideLoading = () => {
+    loadingScreen.classList.add('loaded');
+    window.setTimeout(() => {
+      loadingScreen.style.display = 'none';
+    }, 500);
+  };
+
+  window.addEventListener('load', hideLoading);
+  window.setTimeout(hideLoading, 3000);
 })();
